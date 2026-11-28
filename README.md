@@ -32,7 +32,7 @@ A time detail of the mean curve, supported on an interval of width $H$, can be e
 
 ```math
 \text{detail bias}=O(Hh),\qquad
-\|\text{fine/coarse correction}\|_{L^2}=O(Hh).
+\Vert\text{fine/coarse correction}\Vert_{L^2}=O(Hh).
 ```
 
 The factor $H$ permits each short temporal support to use a coarser simulation grid at the same coefficient accuracy. Quantum multilevel estimation then costs $\widetilde O(1+H/\delta)$ for a coefficient of accuracy $\delta$, including the complete path prefix. There are $O(H^{-1})$ supports at that temporal scale, so the factors cancel when constructing the whole curve. A global Picard argument controls the nonlinear feedback error without requiring a short-time contraction.
