@@ -39,6 +39,14 @@ The factor $H$ permits each short temporal support to use a coarser simulation g
 
 Dynkin's formula, dyadic interpolation, quantum mean estimation, quantum MLMC and reversible simulation are established ingredients. The contribution is their complete use in reconstructing unknown finite-moment feedback, with the mixed temporal/path estimate, support-dependent simulation meshes, uniform regularity of measured iterates, and explicit end-to-end resource accounting. The [related-work account](references/related-work.md) identifies the inherited ingredients and the closest quantum and classical antecedents.
 
+## Run the feedback algorithm
+
+1. **Set the precision and initialize the curve.** Use the [accuracy schedule](science/model-and-results.md#explicit-accuracy-parameters) to set the word lengths, error budgets, dyadic levels and Picard iteration count. Project the certified initial moment vector onto the allowed moment set and store it as a constant classical curve. Compile the supplied coefficient, generator, payoff and initial-sampling programs into reversible circuits.
+2. **Estimate the next curve with the current curve fixed.** Prepare uniform seed bits with Hadamards. For each moment, estimate the endpoint coefficient and the dyadic details with the [coupled Euler samplers](science/dynkin-details.md#coupled-random-time-estimators). Use the prescribed mesh for each support and share the initial draw and Brownian increments between fine and coarse paths. For each signed correction, bin its magnitude and compare a uniform integer with the dyadic numerator to mark the amplitude. Measure the [amplitude-estimation register](science/finite-precision-and-circuits.md#6-an-explicit-second-moment-quantum-mean-estimator) and combine the signed level estimates classically.
+3. **Reconstruct, check and read out.** Reconstruct and project the grid nodes, interpolate linearly, and check the slope between adjacent nodes before using the new curve. Report failure if the slope check fails. After the prescribed iterations, freeze the final curve and estimate the [terminal payoff](science/feedback-reconstruction.md#terminal-readout-and-its-resource-cost) from coupled Euler levels. Sum the level estimates and return one classical scalar.
+
+Charge the path prefixes, arithmetic, gate synthesis, initial draw and classical curve storage. The [retained-history circuit](science/finite-precision-and-circuits.md#71-direct-history-sample-circuit) and [ternary checkpoint circuit](science/memory-and-recomputation.md#32-the-ternary-schedule) give separate gate and coherent-workspace budgets.
+
 ## Reading routes
 
 | Goal | Start here |
