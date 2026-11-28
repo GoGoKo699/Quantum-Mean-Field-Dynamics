@@ -1,0 +1,18 @@
+{
+  "README.md": [
+    "Run the feedback algorithm"
+  ],
+  "science/feedback-reconstruction.md": [
+    "The complete algorithm",
+    "Terminal readout and its resource cost"
+  ],
+  "science/dynkin-details.md": [
+    "Coupled random-time estimators"
+  ],
+  "science/finite-precision-and-circuits.md": [
+    "7.1 Direct-history sample circuit"
+  ],
+  "science/memory-and-recomputation.md": [
+    "3.2 The ternary schedule"
+  ]
+}
